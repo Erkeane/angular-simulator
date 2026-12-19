@@ -15,6 +15,10 @@ import { LocalStorageService } from './local-storage.service';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+
+  protected readonly messageService = inject(MessageService);
+  private readonly storage = inject(LocalStorageService);
+
   companyName = 'РУМТИБЕТ';
   isBasicColor(color: Colors): boolean {
   return color === Colors.RED || color === Colors.GREEN || color === Colors.BLUE
@@ -128,14 +132,6 @@ export class AppComponent {
 
   isLoading = true;
 
-  protected readonly messageService = inject(MessageService);
-  protected readonly MessageType = MessageType;
-
-  protected showMessage(type: MessageType): void {
-    this.messageService.addMessage('Message Content', type);
-  }
-
-  private readonly storage = inject(LocalStorageService);
   saveLastVisit(): void {
     this.storage.setItem<string>('saveLastVisit', new Date().toISOString());
   }
@@ -144,4 +140,25 @@ export class AppComponent {
     const numberVisit = this.storage.getItem<number>('visit') ?? 0;
     this.storage.setItem<number>('visit', numberVisit + 1);
   }
+
+    protected onProgramClick(): void {
+    this.showMessage(MessageType.SUCCESS);
+  }
+
+  protected onCostProgramClick(): void {
+    this.showMessage(MessageType.INFO);
+  }
+
+  protected onRatingDestinationClick(): void {
+    this.showMessage(MessageType.WARN);
+  }
+
+  protected onAnotherMaterialsClick(): void {
+    this.showMessage(MessageType.ERROR);
+  }
+
+  private showMessage(type: MessageType): void {
+    this.messageService.addMessage('Message Content', type);
+  }
+
   }
